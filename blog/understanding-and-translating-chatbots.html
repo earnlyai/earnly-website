@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<link rel="canonical" href="understanding-and-translating-chatbots.html" />
+<meta name="description" content="Chatbots are created for a purpose. Whether it is to entertain the user or to carry out some tasks, it interacts with the user. To build a chatbot, simple hard-coded rules can be written or NLP models can be made use of. In either case, data is the key to success." />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<script>var ct_check_js_val = 'c0c72bec27acc1e4f3c75772c7a6e1c3';var drupal_ac_antibot_cookie_value = '758fcccd13ed40bf1c5fe60d5388d82d95ded9c766b578c5c9f375821531cab9';var ct_use_cookies = 1;var ct_use_alt_cookies = 0;var ct_capture_buffer = 0;</script>
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<link rel="icon" href="../images/DF-icon.png" type="image/png" />
+<link rel="alternate" hreflang="en" href="understanding-and-translating-chatbots.html" />
+
+    <title>Understanding and Translating Chatbots | Earnly</title>
+    <link rel="stylesheet" media="all" href="../sites/default/files/css/css_MyJo79-OGbIUrkKNHdVsGAMHrGWs_HOHbuvnJfZ8gpM.css@delta=0&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI0z1OFZQR8p.css" />
+<link rel="stylesheet" media="all" href="../sites/default/files/css/css_nJV8t8wofuAvlTT-QuyHKJNv9jfF03ma_rjwfkUvsPA.css@delta=1&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI0z1OFZQR8p.css" />
+<link rel="stylesheet" media="all" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" media="all" href="../sites/default/files/css/css_I8zLbF2O_8ujfM2LuhE5hEn1-jUq_j4M9UJ12CPuhDY.css@delta=3&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI0z1OFZQR8p.css" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css?family=Montserrat:400,700" />
+<link rel="stylesheet" media="all" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css" />
+<link rel="stylesheet" media="all" href="../sites/default/files/css/css_nKpyo3despMYtIFMkhBvbGinikQmcbM-dRLnACWV20U.css@delta=7&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI0z1OFZQR8p.css" />
+<link rel="stylesheet" media="print" href="../sites/default/files/css/css_2pk_5yKJlJpKJ615sFxUpZG-L_XtnMmkyPw3obFVrBA.css@delta=8&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI0z1OFZQR8p.css" />
+
+    
+    <!-- Google Tag Manager // with delay for SEO -->
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+	  
+		// Set default consent before GTM loads
+		gtag('consent', 'default', {
+			'ad_storage': 'denied',
+			'analytics_storage': 'denied',
+			'functionality_storage': 'denied',
+			'personalization_storage': 'denied',
+			'ad_personalization': 'denied',
+			'ad_user_data': 'denied',
+			'security_storage': 'granted' // Required for essential security
+		});
+	</script>
+	<script>
+		window.addEventListener("load", function() {
+			if (Drupal.eu_cookie_compliance.hasAgreed()){
+				triggerGTM();
+			} else {
+				//  no consent block GTM
+				gtag('consent', 'update', {
+					'ad_storage': 'denied',
+					'analytics_storage': 'denied',
+					'functionality_storage': 'denied',
+					'personalization_storage': 'denied',					
+					'ad_personalization': 'denied',
+					'ad_user_data': 'denied',
+					'security_storage': 'granted' // Required for essential security
+				});
+			}
+		});
+	  
+		document.addEventListener("click", function (event) {
+			if (event.target.matches(".agree-button")) {
+				triggerGTM();
+			}
+		});
+		
+		function triggerGTM() {
+			/* init gtm after 2000 milliseconds - this could be adjusted */
+			setTimeout(initGTM, 2000);
+			document.addEventListener('scroll', initGTMOnEvent);
+			document.addEventListener('mousemove', initGTMOnEvent);
+			document.addEventListener('touchstart', initGTMOnEvent);
+		}
+	  
+		function initGTMOnEvent(event) {
+			initGTM();
+			event.currentTarget.removeEventListener(event.type, initGTMOnEvent); // remove the event listener that got triggered
+		}
+	  
+		function initGTM() {
+			if (window.gtmDidInit) {
+			  return false;
+			}
+	  
+			window.gtmDidInit = true; // flag to ensure script does not get added to DOM more than once.
+		  
+			const script = document.createElement('script');
+			script.type = 'text/javascript';
+			script.async = true;
+			// ensure PageViews is always tracked (on script load)
+			script.onload = () => {
+			  dataLayer.push({ event: 'gtm.js', 'gtm.start': new Date().getTime(), 'gtm.uniqueEventId': 0 });
+			};
+			script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KXP6R4MT';
+		  
+			document.head.appendChild(script);
+			gtag('consent', 'update', {
+				'ad_storage': 'granted',
+				'analytics_storage': 'granted',
+				'functionality_storage': 'granted',
+				'personalization_storage': 'granted',
+				'ad_user_data': 'granted',
+				'ad_personalization': 'granted'
+			});
+			gtag("config", "GTM-KXP6R4MT");
+		}
+	</script>
+	<!-- End Google Tag Manager -->
+
+<!--LinkedIn Insight Tag-->
+<script type="text/javascript">
+_linkedin_partner_id = "7802809";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=7802809&fmt=gif" />
+</noscript>
+<!-- End of LinkedIn Tag -->
+
+  </head>
+  <body class="layout-no-sidebars page-node-69 path-node node--type-blog">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KXP6R4MT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+    <script referrerPolicy="no-referrer-when-downgrade"
+    type="text/javascript" src="https://www.onelink-edge.com/moxie.min.js"
+    data-oljs="PA790-BF44-ACC3-A9E3"></script>
+  
+
+
+    <a href="understanding-and-translating-chatbots.html#main-content" class="visually-hidden-focusable">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+<header id="header" class="header" role="banner" aria-label="Site header">
+                      <nav class="navbar fixed-top navbar-expand-lg" id="navbar-main" data-toggle="affix">
+                              <a href="../index.html" title="Home" rel="home" class="navbar-brand">
+              <img src="../sites/default/files/dataforce-tp-logo-white.png" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+    
+
+                        <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+              <div class="collapse navbar-collapse" id="CollapsingNavbar">
+                  <nav role="navigation" aria-labelledby="block-dataforce-main-menu-menu" id="block-dataforce-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-dataforce-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul class="clearfix nav navbar-nav">
+                    <li class="nav-item">
+                          <a href="../index.html" class="nav-link nav-link--" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+              </li>
+                <li class="nav-item menu-item--expanded active dropdown">
+                          <a href="../services.html" class="nav-link active dropdown-toggle nav-link--services" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/5">Services</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="bias-mitigation.html" class="nav-link--services-bias-mitigation" data-drupal-link-system-path="node/183">Bias Mitigation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="business-process-outsourcing.html" class="nav-link--services-business-process-outsourcing" data-drupal-link-system-path="node/181">Business Process Outsourcing</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="chatbot-localization.html" class="nav-link--services-chatbot-localization" data-drupal-link-system-path="node/10">Chatbot Localization</a>
+              </li>
+                <li class="dropdown-item active">
+                          <a href="data-annotation.html" class="active nav-link--services-data-annotation is-active" data-drupal-link-system-path="node/8">Data Annotation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="data-collection.html" class="nav-link--services-data-collection" data-drupal-link-system-path="node/7">Data Collection</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="content-moderation.html" class="nav-link--services-content-moderation" data-drupal-link-system-path="node/14">Data Moderation</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="data-relevance.html" class="nav-link--services-data-relevance" data-drupal-link-system-path="node/13">Data Relevance and Rating</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="generative-ai-training.html" class="nav-link--services-generative-ai-training" data-drupal-link-system-path="node/11">Generative AI Training</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="transcription.html" class="nav-link--services-transcription" data-drupal-link-system-path="node/9">Transcription</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="user-studies.html" class="nav-link--services-user-studies" data-drupal-link-system-path="node/12">User Studies</a>
+              </li>
+        </ul>
+  
+              </li>
+                
+                <li class="nav-item">
+                          <a href="../platform.html" class="nav-link nav-link--platform" data-drupal-link-system-path="node/50">Technology</a>
+              </li>
+               
+                
+                <li class="nav-item">
+                          <a href="../earnly-worlds.html" class="nav-link nav-link--dataforce-worlds" data-drupal-link-system-path="node/98">Earnly Worlds</a>
+              </li>
+
+              <li class="nav-item">
+                          <a href="https://partners.earnly.us" class="nav-link nav-link--dataforce-worlds" data-drupal-link-system-path="node/98">Partners Platform</a>
+              </li>
+                <li class="nav-item">
+                          <a href="../contact.html" class="nav-link nav-link--contact" data-drupal-link-system-path="node/97">Contact Us</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+<div id="block-topdropdownmenu" class="block block-block-content block-block-content1f87db6b-13be-4e31-9095-ff57ec31e002">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><ul><li><p><a href="../services.html">Services</a></p><div class="dropdown-slide"><div class="container"><ul><li><a href="data-collection.html"><img src="../sites/default/files/inline-images/Data-Collection.png" data-entity-uuid="ee215b8c-b323-4bc8-84e7-790820866ab7" data-entity-type="file" alt="Data Collection" width="102" height="83" loading="lazy">Data Collection</a></li><li><a href="data-annotation.html"><img src="../sites/default/files/inline-images/Data-Annotation.png" data-entity-uuid="dabc0f17-b90b-4b75-9955-9fdcb774e966" data-entity-type="file" alt="Data Annotation" width="127" height="128" loading="lazy">Data Annotation</a></li><li><a href="transcription.html"><img src="../sites/default/files/inline-images/Transcription.png" data-entity-uuid="ae29b8fb-08b5-4cae-96e4-3b52da103cae" data-entity-type="file" alt="Transcription" width="106" height="83" loading="lazy">Transcription</a></li><li><a href="chatbot-localization.html"><img src="../sites/default/files/inline-images/Chatbot-Localization.png" data-entity-uuid="466f8b57-a584-4638-baae-a0e57ac32d5a" data-entity-type="file" alt="Chatbot Localization" width="107" height="103" loading="lazy">Chatbot Localization</a></li><li><a href="generative-ai-training.html"><img src="../sites/default/files/inline-images/genai2.png" data-entity-uuid="3f50d6ba-8513-495c-a13e-4a0ed55f4f94" data-entity-type="file" alt="Generative AI" width="90" height="90" loading="lazy">Generative AI Training</a></li><li><a href="user-studies.html"><img src="../sites/default/files/inline-images/User-Studies-1.png" data-entity-uuid="2e5c2d61-4912-4c2e-93d6-0f9f7d1ed122" data-entity-type="file" alt="User Studies" width="76" height="89" loading="lazy">User Studies</a></li><li><a href="data-relevance.html"><img src="../sites/default/files/inline-images/Data-Relevance-and-Rating.png" data-entity-uuid="988af477-132d-4d7c-86cb-04d56fd9b264" data-entity-type="file" alt="Data Relevance" width="83" height="93" loading="lazy">Data Relevance and Rating</a></li><li><a href="content-moderation.html"><img src="../sites/default/files/inline-images/Data-Moderation.png" data-entity-uuid="e3730588-4ae4-4d05-b722-cf7fcdc5852f" data-entity-type="file" alt="Data Moderation" width="92" height="71" loading="lazy">Content Moderation</a></li><li><a href="business-process-outsourcing.html"><img src="../sites/default/files/inline-images/ICON_BPO.png" data-entity-uuid="7db7307f-54fc-4095-937f-90c58d49db53" data-entity-type="file" alt="Business Process Outsourcing" width="103" height="84" loading="lazy">Business Process Outsourcing</a></li><li><a href="bias-mitigation.html"><img src="../sites/default/files/inline-images/EthicalAI_Icon.png" data-entity-uuid="3827ec5f-3d72-434b-b5a0-b9f4f7154cf2" data-entity-type="file" alt="Ethical AI" width="83" height="74" loading="lazy">Bias Mitigation</a></li></ul></div></div></li><li><a href="../platform.html">Technology</a></li><li><a href="../earnly-worlds.html">Earnly Worlds</a></li><li><a href="https://partners.earnly.us">Partners Platform</a></li><li><a href="../contact.html">Contact Us</a></li></ul></div>
+      
+    </div>
+  </div>
+
+
+                	          </div>
+                                          </nav>
+    </header>
+          <div class="highlighted">
+        <aside class="container section clearfix" role="complementary">
+            <div data-drupal-messages-fallback class="hidden"></div>
+
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper clearfix">
+              <div id="main" class="">
+          
+          <div class="row row-offcanvas row-offcanvas-left clearfix">
+              <main class="main-content col" id="content" role="main">
+                <section class="section">
+                  <a href="data-annotation.html#main-content" id="main-content" tabindex="-1"></a>
+                    <div id="block-dataforce-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+<article data-history-node-id="8" class="node node--type-page node--view-mode-full clearfix">
+  <header>
+          <div class="highlighted">
+        <aside class="container section clearfix" role="complementary">
+            <div data-drupal-messages-fallback class="hidden"></div>
+
+
+        </aside>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper clearfix">
+              <div id="main" class="pt-5">
+          
+          <div class="row row-offcanvas row-offcanvas-left clearfix">
+              <main class="main-content col" id="content" role="main">
+                <section class="section">
+                  <a href="understanding-and-translating-chatbots.html#main-content" id="main-content" tabindex="-1"></a>
+                  <div class="container">
+                      
+                          <div id="block-dataforce-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+<article data-history-node-id="69" class="node node--type-blog node--promoted node--view-mode-full clearfix">
+  <header>
+    
+        
+      </header>
+  <div class="node__content clearfix">
+      
+      <div class="blog-image-wrap">
+          <h1><span class="field field--name-title field--type-string field--label-hidden">Understanding and Translating Chatbots</span>
+</h1>
+          
+            <div class="field field--name-field-webinar-image field--type-entity-reference field--label-hidden field__item">  <img loading="eager" src="../sites/default/files/2023-11/Understanding&#32;and&#32;Translating&#32;Chatbots.jpg" width="1200" height="627" alt="Understanding Chatbots" />
+
+</div>
+      
+          <div class="date-stamp">January 2, 2020</div>
+          <div class="scroll-down-arrow"><img alt="arrow" src="../images/down-arrow-w.png"></div>
+        
+       </div>
+      
+      
+      
+      <div class="row">
+          <div class="col-md-8">
+              
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="clearfix text-formatted field field--name-field-d-long-text field--type-text-long field--label-hidden field__item"><p>Chatbots are created for a purpose. Whether it is to entertain the user or to carry out some tasks, it interacts with the user. To build a chatbot, simple hard-coded rules can be written or NLP models can be made use of. In either case, data is the key to success.</p><p>Simple pipeline of an interaction with a chatbot is as follows:</p><img src="https://www.transperfect.com/sites/default/files/inline-images/Chatbot_Blog_Images11b.png" width="700" height="200" alt="Understanding and Translating Chatbots" loading="lazy"><h3><strong>Rule-Based Chatbots</strong></h3><p>These kinds of chatbots are designed in a simpler way, and the rule of thumb is to have as many unambiguous examples as possible. Very simply, these chatbots are working on <em>if-conditions</em> by looking for an exact match to take an action or to respond to a question.</p><p>To give an example, if it is designed in a way to respond to the question, "Who are you?" with the answer, "I am your chatbot," then the pipeline would look like this:</p><p><img src="https://www.transperfect.com/sites/default/files/inline-images/Chatbot_Blog_Images22b.png" width="700" height="200" alt="Understanding and Translating Chatbots" loading="lazy"></p><p>This simple rule can be made more sophisticated by adding “<em>AND</em>s” or “<em>OR</em>s” to increase the coverage because if this is the only rule hard-coded, then the chatbot won't be able to respond to, "Tell me who you are."</p><p>This kind of question-answer or request-action structure is designed to understand the <em>user intent</em>. Many more questions can be predefined for, "introduce yourself" intent, and if the user uses one of these questions, as there will be an exact match, the corresponding answer will be triggered.</p><h3><strong>Importance of Data in Rule-Based Chatbots</strong></h3><p>As this kind of chatbot relies on predefined prompts, market research on necessary intents and collection of possible prompts is of the utmost importance. For each prompt failing to trigger an action/answer, the chatbot can rely on a fallback answer such as, "Sorry, I didn't understand." However, this is a sign of a lack of data in the prompts repository. In order to have a successful chatbot relying on predefined rules,</p><ol><li><span>A list of intents must be gathered and decided on depending on the market:</span><ol style="list-style-type:lower-alpha;"><li><span>Is your chatbot working for a specific purpose such as making money transfers or answering questions about the weather?</span></li><li><span>What possible intentions can your users have while using the chatbot?</span></li></ol></li><li><span>A list of possible requests/questions that your users can use must be collected:</span><ol style="list-style-type:lower-alpha;"><li><span>What are the possible ways of requesting the same action or asking for an answer?</span></li><li><span>Are there synonyms in the same sentence that can be replaced easily?</span></li></ol></li><li><span>A test set must be created:</span><ol style="list-style-type:lower-alpha;"><li><span>What requests/questions should trigger a specific intent?</span></li><li><span>What requests/questions should </span><em><span>NOT</span></em><span> trigger a specific intent?</span></li></ol></li></ol><p>These steps prove the importance of data in the creation and testing of the chatbot. The quality of the chatbot can be observed by checking the numbers for the following cases:</p><ul><li><span>the prompt X triggered the intent X correctly (true positives)</span></li><li><span>the prompt X didn't trigger the intent X while it should have (false negatives)</span></li><li><span>the prompt Y triggered the intent X while it shouldn't have (false positives)</span></li><li><span>the prompt Y didn't trigger the intent X as expected (true negatives)</span></li></ul><p>However, the chatbot is still limited to what is already predefined. To overcome this problem, the focus should be directed to AI-powered chatbots.</p><h3><strong>AI-Powered Chatbots</strong></h3><p>When compared to rule-based chatbots, AI-powered chatbots are more complex and provide bigger coverage. The content of the intents is filled by using training data sets in high volumes. Depending on the needs and desires, the internal structure of the chatbot can look as follows:</p><p><img src="https://www.transperfect.com/sites/default/files/inline-images/Chatbot_Blog_Images33b.png" width="700" height="350" alt="Understanding and Translating Chatbots" loading="lazy"></p><p>The steps to make your chatbot smart don't have to be limited to those mentioned or, depending on the needs, don’t have to include all the steps. In this method, the intents, possible prompts, and even the answers can all be induced from big training data sets with the help of the NLP (natural language processing) method. In this case, the user can use synonyms and different prompts for the same action/answer without the need of memorizing the triggering phrase.</p><p>In order to achieve this, NLP applications must be used after collecting natural language data from the speakers. To give an example, for an intent that will respond with the current weather in a given location, the data should include many possible ways to ask for a weather forecast with the limitations of the intent: "current" and "location." Some examples can be:</p><ol><li><span>How's the weather now?</span></li><li><span>Tell me about the weather.</span></li><li><span>Is it raining now?</span></li></ol><p>At the same time, other sentences which should <em>NOT</em> trigger should be collected:</p><ol><li><span>How's the weather </span><em><span>in Tokyo</span></em><span>?</span></li><li><span>Is it raining </span><em><span>tomorrow</span></em><span>?</span></li></ol><h3><strong>The importance of Data in AI-Powered Chatbots</strong></h3><p>As the rules and intents will be induced from the real user data, the amount and quality of the data have great importance. What should be triggered and what should not be triggered will be decided by inducing the examples collected from the real users. Quality spot-checks are essential in gathering the data. Again, as in rule-based chatbots, accuracy and precision metrics can be used.</p><p>With the help of other NLP methods and natural language data, a chatbot can be taken a step further: conversation. For a chatbot to hold a conversation, it has to understand the context-dependent cues, such as pronouns. The following example demonstrates a conversation between the user and the chatbot where interpretation of, "there" depends on the previous prompt of the user:</p><ul><li><span>User: Where is the Eiffel Tower?</span></li><li><span>Chatbot: The address is Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France.</span></li><li><span>User: How can I go </span><em><span>there</span></em><span>?</span></li><li><span>Chatbot: Please follow the directions.</span></li></ul><h3><strong>One Step Closer to a Virtual Assistant</strong></h3><p>What makes a chatbot closer to a virtual assistant is voice interaction and persona.</p><p>Hands-free modes brought a groundbreaking phase to the usages of devices and software. The freedom to carry out tasks or to retrieve information without typing introduced more users. To remove the chore of typing the prompt and to replace it with voice interactions, some other NLP methods must be used: automatic speech recognition (ASR) and text-to-speech (TTS).</p><p>ASR is what enables the prompt to be written on a visible screen or in a hidden layer that will be later sent to the pipeline of the chatbot. To improve the accuracy of the ASR, other NLP methods previously mentioned can be used. Once the prompt is taken by the chatbot, the steps explained above will be carried out, and the output will be generated again on a visible screen or in a hidden layer. The output will be read out loud to the user by making use of TTS technologies.</p><p>Voice interaction, especially the TTS phase, reveals the importance of a persona in a virtual assistant. Reading an answer out loud in a robotic tone could be a reason why users do not feel like they are interacting with their assistants but a computer program. Even though the knowledge that a virtual assistant is actually a computer program is shared among the users, hearing a voice with a persona makes the experience more realistic. Some virtual assistants are already offering different voices and personas for users to choose which one they feel the most comfortable with.</p><p>A persona is highly dependent on the local culture of the user. Some cultures may prefer more direct answers while others may tend to prefer more subtle answers. That is to say that the persona is not only the physical tone of the voice but it also requires market research about the linguistics clues in the culture. To obtain this information, the requirement is to collect natural language data from native speakers who can answer some basic questions. For example:</p><ol><li><span>How would you want the assistant to answer the prompt, "What is the weather like?"</span></li><li><span>How would you grade the answer, "The weather is just perfect to go to a beach!"</span></li><li><span>How would you grade the answer, "It is 30°C and sunny."</span></li></ol><p>With the collected data, different personas can be developed for the same culture, and the choice will be left to the user.</p><h3><strong>How to Teach a Virtual Assistant a New Language</strong></h3><p>Enabling a chatbot or a virtual assistant to interact in a new language is relatively less complex once it is built for any language.</p><ul><li><span><strong>Intent market research</strong>: Not every intent existing for one language is necessary for another. At the same time, there can be new intents needed for the new language. For example, a prompt to learn about the score in a type of sports game that is not existent in the local region may be deprioritized.</span></li><li><span><strong>Localization of existing possible prompts</strong>: The existing prompts should be localized into the new language by giving utmost importance to the natural usage. Eventually, the purpose is to catch as many prompts from the real users as possible.</span></li><li><span><strong>Editing the possible prompts list</strong>: Some prompts may not be used in the language, and some others may be missing in the data set. The list should be edited and updated by collecting natural language data from the native speakers.</span></li><li><span><strong>Editing the existing answers</strong>: The answers the chatbot or the virtual assistant will give once triggered should be localized into the new language. If necessary, some answers should be removed, and some others that are more appropriate to the language and the culture should be added. Again, a data set collected from the native speakers will guarantee success.</span></li><li><span><strong>Quality checkpoints and analysis</strong>: While collecting data, some part of it should be preserved to use as a test set. High quality in a chatbot or a virtual assistant can be achieved by going over accuracy and precision values and updating the training sets accordingly.</span></li></ul><p><style type="text/css">
+                        &amp;amp;amp;amp;lt;!--/*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[/* &amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!--*/
+                        &amp;amp;amp;amp;lt;!--/*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[/* &amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!--*/
+                        &amp;amp;amp;amp;lt;!--/*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[/* &amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!--*/
+                        .lead_img {
+                            max-width: 100%;
+                             border: 0px; 
+                            margin: 10px 0 0px;
+                            outline: 1px solid #000000a8;
+                        }
+                        .lead_img{
+                        width:1200px;
+                        }
+                        .main_body img{      
+                        width: 100%;      
+                        margin: 18px auto;
+                        margin-bottom: 1px;
+                        }
+                        .nobr{
+                        white-space:nowrap;
+                        }
+                        li{
+                            font-weight: 700 !important;
+                        }
+                        .main_body{    
+                        margin-left: 2px !important;      
+                        margin-right: 6px !important;
+                        }
+                        #content-area ol, #content-area ul {
+                            margin: 0px 0px 20px 0px !important;
+                        }
+                        #content-area ul { 
+                           list-style-type: disc; 
+                           list-style-position: inside; 
+                            
+                        }
+                        #content-area ol { 
+                            list-style-type: decimal; 
+                             margin-left: 24px !important;
+                            color: rgb(48, 107, 141);
+                            list-style-position: outside;
+                          
+                        }
+                        #content-area ol li{
+                        }
+                        #content-area ul li{
+                         list-style: disc;
+                        }
+                        #content-area ol li ul li, #content-area ul li ul li, #content-area ol li ol li, #content-area ul li ol li{
+                        color: #444;
+                        font-weight:500;
+                        }
+                        #content-area ol p, #content-area ul p{
+                        color:#444;
+                        }
+                        #content-area ul ul, #content-area ol ul { 
+                           list-style-type: circle; 
+                           list-style-position: outside; 
+                           margin-left: 15px; 
+                        }
+                        #content-area ol ol, #content-area ul ol { 
+                           list-style-type: lower-latin; 
+                               list-style-position: outside;
+                           margin-left: 15px; 
+                            margin-bottom: 6px;
+                        }
+                        .cite li{
+                            font-size: 13px !important;
+                            margin-left: -10px !important;
+                        }
+                        .pic1{
+                        display:none !important;
+                        }
+                        @media screen and (min-width:420px){
+                        .pic1{
+                        width: 80% !important;
+                        }
+                        .pic2{
+                        width: 50% !important;
+                        }
+                        }
+                        .cite-drupal p a{
+                        font-size: 11px;
+                        }
+                        .cite-drupal p{
+                            padding-bottom: 0px !important;
+                        font-size: 11px !important;
+                        }
+                        a.drupal-super{
+                            vertical-align: super !important;
+                            font-size: 9px !important;
+                        }
+                        table li{
+                              line-height: 20px;
+                            padding-bottom: 10px;
+                        }
+                        /*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!]]]]]]&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[&amp;amp;amp;amp;gt;*/
+                        /*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!]]]]&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;![CDATA[&amp;amp;amp;amp;gt;*/
+                        /*--&amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;!]]&amp;amp;amp;amp;gt;*/
+                        </style></p></div></div>
+      
+          </div>
+          
+          <div class="col-md-4">
+              <div class="blog-by">
+            <div class="clearfix text-formatted field field--name-field-by-line field--type-text-long field--label-hidden field__item"><p>By Earnly</p></div>
+      </div>
+          </div>
+      </div>
+      
+
+  </div>
+</article>
+
+<style>
+.blog-image-wrap h1 {
+    color: #fff;
+    position: absolute;
+    bottom: 120px;
+    z-index: 2;
+    left: 50px;
+    font-size: 60px;
+    width: 85%;
+    line-height: 64px;
+}
+
+@media only screen and (max-width: 990px){
+  .blog-image-wrap h1 {
+    color: #111;
+    position: relative;
+    bottom: auto;
+    left: 20px;
+    font-size: 32px;
+    width: 85%;
+    line-height: 32px;
+}
+}
+</style>
+
+    </div>
+  </div>
+
+
+                      
+
+                    </div>
+
+                    
+
+                </section>
+              </main>
+                                  </div>
+        </div>
+    </div>
+          <div class="featured-bottom">
+        <aside class="container clearfix" role="complementary">
+            <section class="row region region-featured-bottom-first">
+    <div id="block-tempcss" class="block block-block-content block-block-content330bc948-3e64-4ab8-bad6-9bd701c346cd">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><style>
+.site-footer__bottom .region { position:relative;}
+#block-dataforce-languageswitchercontent { position: absolute;
+    right: 0;
+    width: 185px;
+    bottom: 0; }
+#block-dataforce-languageswitchercontent:before { content:" ";  position: absolute; background:url('../sites/default/files/2025-01/translating_c.png'); width:40px; height:40px; left: -50px;
+    bottom: 6px;
+    background-size: 35px;
+    background-repeat: no-repeat; }
+
+#block-dataforce-languageswitchercontent .nav { display:block; background:#222; }
+#block-dataforce-languageswitchercontent .nav {height:40px; overflow: hidden }
+#block-dataforce-languageswitchercontent:hover .nav {height:auto;}
+
+#block-dataforce-languageswitchercontent .nav-link {}
+#block-dataforce-languageswitchercontent .nav-link.is-active {  background:#333;}
+
+
+
+@media only screen and (min-width: 1140px) and (max-width: 1300px) {
+#block-topdropdownmenu .dropdown-slide li {
+    min-width: 260px;
+}
+}
+@media only screen and (min-width: 1000px) and (max-width: 1140px) {
+#block-topdropdownmenu .dropdown-slide li {
+    min-width: 225px;
+}
+}
+@media only screen and (max-width: 700px) {
+.top-80 h2 {
+    font-size: 28px;
+}
+}
+</style></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+          
+            <section class="row region region-featured-bottom-third">
+    <div id="block-footerlinks" class="block block-block-content block-block-content6b6b17df-4545-4428-85a0-efa7369386aa">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="footer-container"><div id="footer-logo-left"><img src="../sites/default/files/dataforce-tp-logo-white.png" alt="EarnlyEarnly"></div><div id="special-footer-links"><div class="split-column-33"><a class="cap-link caps white" href="../services.html">Services</a> <a class="foot-sp-link" href="../services/data-collection.html">Data Collection</a> <a class="foot-sp-link" href="../services/data-annotation.html">Data Annotation</a> <a class="foot-sp-link" href="../services/transcription.html">Transcription</a> <a class="foot-sp-link" href="../services/chatbot-localization.html">Chatbot Localization</a> <a class="foot-sp-link" href="../services/user-studies.html">User Studies</a> <a class="foot-sp-link" href="../services/data-relevance.html">Data Relevance and Rating</a> <a class="foot-sp-link" href="../services/content-moderation.html">Content Moderation</a><a class="foot-sp-link" href="../services/generative-ai-training.html">Generative AI Training</a><a class="foot-sp-link" href="../services/business-process-outsourcing.html">Business Process Outsourcing</a><a class="foot-sp-link" href="../services/bias-mitigation.html">Bias Mitigation</a></div><div class="split-column-33"><a class="cap-link caps white OneLinkHide" href="../platform.html">Technology</a>  <a class="cap-link caps white" href="../contact.html">Get in Touch</a>  <a class="cap-link caps white" href="https://partners.earnly.us">Partners Platform</a>
+  
+  
+</div>
+
+<div class="row">
+  <div class="col-6">
+<p id="foldout-link" class="text-align-left" ><a href="https://partners.earnly.us" target="_blank">Apply for jobs and paid projects with Earnly&nbsp; <i class="fa fa-external-link-alt"></i></a></p>
+</div>
+<div class="col-6">
+<p id="foldout-link" class="text-align-right" ><a href="https://www.earnly.us" target="_blank">Learn more about Earnlyand our OTHER SERVICES&nbsp; <i class="fa fa-external-link-alt"></i></a></p>
+</div>
+</div>
+
+</div><style>
+@media(max-width:991px) {
+	.field--name-field-boxes {column-count: 1;}
+}
+div.featured-bottom {background:#0c0c0c url('../sites/default/files/2023-10/dr3.png') top center / 1200px no-repeat; padding-top:100px; }
+#social-links a {font-size:28px;}
+#footer-logo-left img { width: 340px; max-width: 100%;}
+  #footer-logo-left {
+    display: inline-block;
+    width: 34%;
+    margin-right: 2%;
+    vertical-align: top;
+}
+  #special-footer-links {
+    display: inline-block;
+    width: 62%;
+    vertical-align: top;
+}
+.split-column-33 {
+    display: inline-block;
+    width: 31%;
+    vertical-align: top;
+    font-size: 16px;
+    line-height: 1.3em;
+}
+.footer-container a {
+    display: block;
+}
+.caps {text-transform:uppercase;}
+.twitter-icon svg {width:28px;}
+#foldout-link svg, .twitter-icon svg {fill: #0071b3;}
+#foldout-link a:hover svg, a:hover .twitter-icon svg  {fill: #018fe2;}
+
+
+@media only screen and (max-width: 990px) {
+#footer-logo-left { display:block; width:250px; margin-bottom:35px;}
+#special-footer-links {width:100%;}
+.split-column-33 { width:50%; margin-bottom:35px;}
+}
+</style></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+        </aside>
+      </div>
+        <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__bottom">
+
+      <section class="row region region-footer-fifth">
+        <div id="block-dataforce-footercopyrightsection-2"
+          class="block block-block-content block-block-content06df6c4d-a5c4-4e4d-b10d-973235e56e04">
+
+          <div class="content">
+            <div
+              class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item">
+
+              <ul class="nav clearfix">
+                                <li class="copyright-text">©2025 Earnly</li>
+                <li class="nav-item"><a class="nav-link" href="https://partners.earnly.us">Partners Platform</a></li>
+                <li class="nav-item"><a class="nav-link" href="/data-privacy-notice-vendors.html">Privacy</a></li>
+                <li class="nav-item"><a class="nav-link" href="/tos.html">Terms of Service</a></li>
+                <li class="nav-item"><a class="nav-link" href="/cookie.html">Cookie Policy</a></li>
+              </ul>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+</footer>
+
+  </div>
+</div>
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/69","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"eu_cookie_compliance":{"cookie_policy_version":"1.0.0","popup_enabled":true,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EConsent Preferences\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022  class=\u0022eu-cookie-compliance-banner eu-cookie-compliance-banner-info eu-cookie-compliance-banner--opt-in\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n        \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe value your privacy\u003C\/h2\u003E\u003Cp\u003EWe use cookies to enhance your browsing experience, and analyze our traffic. By clicking accept you consent to our use of cookies.\u003C\/p\u003E\n              \u003Cbutton type=\u0022button\u0022 class=\u0022find-more-button eu-cookie-compliance-more-button\u0022\u003EPrivacy policy\u003C\/button\u003E\n          \u003C\/div\u003E\n\n    \n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n            \u003Cbutton type=\u0022button\u0022 class=\u0022agree-button eu-cookie-compliance-secondary-button\u0022\u003EAccept\u003C\/button\u003E\n              \u003Cbutton type=\u0022button\u0022 class=\u0022decline-button eu-cookie-compliance-default-button\u0022\u003EReject all\u003C\/button\u003E\n          \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","use_mobile_message":false,"mobile_popup_html_info":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EConsent Preferences\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022  class=\u0022eu-cookie-compliance-banner eu-cookie-compliance-banner-info eu-cookie-compliance-banner--opt-in\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n        \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \n              \u003Cbutton type=\u0022button\u0022 class=\u0022find-more-button eu-cookie-compliance-more-button\u0022\u003EPrivacy policy\u003C\/button\u003E\n          \u003C\/div\u003E\n\n    \n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n            \u003Cbutton type=\u0022button\u0022 class=\u0022agree-button eu-cookie-compliance-secondary-button\u0022\u003EAccept\u003C\/button\u003E\n              \u003Cbutton type=\u0022button\u0022 class=\u0022decline-button eu-cookie-compliance-default-button\u0022\u003EReject all\u003C\/button\u003E\n          \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":false,"popup_height":"auto","popup_width":"55%","popup_delay":1000,"popup_link":"\/data-privacy-notice-vendors","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"en","store_consent":false,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":true,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":90,"cookie_session":0,"set_cookie_session_zero_on_disagree":0,"disagree_do_not_show_popup":false,"method":"opt_in","automatic_cookies_removal":true,"allowed_cookies":"ct_check_js\r\nct_timezone\r\nct_pointer_data\r\nct_fkp_timestamp\r\nct_ps_timestamp\r\napbct_timestamp\r\napbct_cookies_test","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EConsent Preferences\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe value your privacy\u003C\/h2\u003E\u003Cp\u003EWe use cookies to enhance your browsing experience, and analyze our traffic. You have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003EWithdraw consent\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":true,"reload_options":0,"reload_routes_list":"","withdraw_button_on_info_popup":false,"cookie_categories":["necessary","preferences","statistics","marketing"],"cookie_categories_details":{"necessary":{"uuid":"89886c3d-57a3-409c-bf30-1dd900e5e274","langcode":"en","status":true,"dependencies":[],"id":"necessary","label":"Necessary","description":"Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.","checkbox_default_state":"required","weight":-9},"preferences":{"uuid":"a1488a5b-4fed-47af-a26d-967b8858c01e","langcode":"en","status":true,"dependencies":[],"id":"preferences","label":"Preferences","description":"Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.","checkbox_default_state":"checked","weight":-8},"statistics":{"uuid":"fe8bc4b9-12f0-41f4-b460-f78e155dabcb","langcode":"en","status":true,"dependencies":[],"id":"statistics","label":"Statistics","description":"Statistic cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.","checkbox_default_state":"checked","weight":-7},"marketing":{"uuid":"71e171a1-55d4-415c-b5b6-0e9a7e2de597","langcode":"en","status":true,"dependencies":[],"id":"marketing","label":"Marketing","description":"Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.","checkbox_default_state":"checked","weight":-6}},"enable_save_preferences_button":true,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":"body","settings_tab_enabled":true,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"close_banner","open_by_default":true,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true},"user":{"uid":0,"permissionsHash":"28b37f6ec1e9a786555edf376f385d8274e470f0b416b055da0387c25094941d"}}</script>
+<script src="../sites/default/files/js/js_mHMVpz2upRyepWlrHSoQDjoqzka1HnN5UTW4r0AeVX8.js@scope=footer&amp;delta=0&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../sites/default/files/js/js_l3CaD32EfYITxsSWLgrOF4uC1muE6Z39oRSFHKRGFsI.js@scope=footer&amp;delta=2&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI"></script>
+<script src="../modules/eu_cookie_compliance/js/eu_cookie_compliance.min.js@v=10.2.2" defer></script>
+<script src="../sites/default/files/js/js_4TfjPmk329RCM_ELL_goL_3fApqo-c2ML7tjxMu334c.js@scope=footer&amp;delta=4&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI"></script>
+<script src="https://moderate.cleantalk.org/ct-bot-detector-wrapper.js"></script>
+<script src="../sites/default/files/js/js_J7q0ad6CAWd-HTZF4jasBCZffhDaeSvMRCnJykABTRw.js@scope=footer&amp;delta=6&amp;language=en&amp;theme=dataforce&amp;include=eJxtkFEOxCAIRC_UxiMZUOyaohih6fb2699uVr9I3swEBn3UqDgEpQ1FTK1D8wi9Z3EHCwLvag_nemwRDJL0QO7rDLH-8L8AXT6InJnGKI"></script>
+
+  
+  </body>
+</html>
+
